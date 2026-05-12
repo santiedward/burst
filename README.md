@@ -2,7 +2,7 @@
 
 Pomodoro de foco profundo con tareas, notas y ritual diario. Diseñado para creativos que pelean con la procrastinación.
 
-**[→ Abrir la app](https://TU_USUARIO.github.io/burst)**
+**[→ Abrir la app](https://santiedward.github.io/burst)**
 
 ---
 
