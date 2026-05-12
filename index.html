@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LZR Focus</title>
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap" id="appWrap">
+<header>
+  <div class="brand">
+    <div class="brand-mark"></div>
+    <div class="brand-text">
+      <span class="brand-name">LZR Focus</span>
+      <span class="brand-sub">por Lanzer</span>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="focus">Foco</button>
+    <button class="tab" data-tab="tasks">Tareas</button>
+    <button class="tab" data-tab="notes">Notas</button>
+    <button class="tab" data-tab="stats">Estadísticas</button>
+  </nav>
+  <div class="controls">
+    <button class="icon-btn" id="compactBtn" title="Modo compacto (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></button>
+    <button class="icon-btn" id="themeBtn" title="Tema"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+    <button class="icon-btn" id="settingsBtn" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+</header>
+<main id="mainArea">
+<section class="tab-content active" id="tab-focus">
+  <div class="grid">
+    <section class="timer-panel">
+      <div class="panel-tag"><span class="dot" id="liveDot"></span><span id="modeTag">Listo para empezar</span></div>
+      <div class="phase-label" id="phaseLabel">Enfoque</div>
+      <div class="phase-cycle" id="phaseCycle">DISPARO 1 / 4</div>
+      <div class="current-task" id="currentTaskWrap" style="display:none">
+        <span class="ct-label">Trabajando en</span>
+        <span class="ct-text" id="currentTaskText">—</span>
+      </div>
+      <div class="time paused" id="timeDisplay"><span id="mins">25</span><span class="sep">:</span><span id="secs">00</span></div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="start-banner" id="startBanner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Inicio en <span class="countdown" id="waitCountdown">--:--</span> · <span id="startAtTime">--:--</span></span>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg><span id="startBtnText">Iniciar</span></button>
+        <button class="btn ghost" id="ultraBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"/><circle cx="12" cy="12" r="3"/></svg>Ultra Focus</button>
+        <button class="btn ghost" id="resetBtn">Reiniciar</button>
+        <button class="btn ghost" id="skipBtn">Saltar</button>
+        <button class="btn panic" id="panicBtn">Pánico</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item"><div class="label">Disparos hoy</div><div class="value"><span id="statPomos">0</span><span class="value-of" id="statGoal">/ 0</span></div><div class="goal-bar"><div class="goal-fill" id="goalFill"></div></div></div>
+        <div class="stat-item"><div class="label">Ciclo actual</div><div class="pomo-dots" id="cycleDots"></div></div>
+        <div class="stat-item"><div class="label">Racha</div><div class="value" id="statStreak">0<span class="value-of"> días</span></div></div>
+      </div>
+      <div class="quote-box" id="quoteBox">
+        <div class="quote-mark">"</div>
+        <div class="quote-text" id="quoteText">—</div>
+        <div class="quote-author" id="quoteAuthor">—</div>
+      </div>
+    </section>
+    <aside class="side-panel">
+      <div class="side-card">
+        <div class="panel-title">Tareas del día</div>
+        <div class="panel-meta" id="taskMeta">0 pendientes</div>
+        <div class="task-input">
+          <input type="text" id="taskInput" placeholder="Añadir tarea rápida..." maxlength="200" />
+          <button id="addTaskBtn">+</button>
+        </div>
+        <ul class="task-list compact" id="todayTaskList"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="tab-content" id="tab-tasks">
+  <div class="section-head">
+    <div><h2 class="section-title">Todas las tareas</h2><div class="section-sub">Gestiona tu día</div></div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="taskSearch" placeholder="Buscar tarea..." />
+    </div>
+  </div>
+  <div class="task-input full">
+    <input type="text" id="taskInputFull" placeholder="Nueva tarea para hoy..." maxlength="200" />
+    <button id="addTaskBtnFull">Añadir</button>
+  </div>
+  <div class="task-group" id="overdueGroup" style="display:none">
+    <div class="group-head"><span class="group-title">Pendientes de días anteriores</span><span class="group-count" id="overdueCount">0</span></div>
+    <ul class="task-list" id="overdueList"></ul>
+  </div>
+  <div class="task-group">
+    <div class="group-head"><span class="group-title">Hoy</span><span class="group-count" id="todayCount">0</span></div>
+    <ul class="task-list" id="tasksTodayList"></ul>
+  </div>
+  <div class="task-group" id="doneGroup" style="display:none">
+    <div class="group-head"><span class="group-title">Completadas hoy</span><span class="group-count" id="doneTodayCount">0</span></div>
+    <ul class="task-list" id="tasksDoneList"></ul>
+  </div>
+</section>
+
+<section class="tab-content" id="tab-notes">
+  <div class="section-head">
+    <div><h2 class="section-title">Notas</h2><div class="section-sub">Captura ideas sin perderlas</div></div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="noteSearch" placeholder="Buscar notas..." />
+    </div>
+  </div>
+  <div class="note-composer">
+    <input type="text" id="noteTitle" placeholder="Título" />
+    <textarea id="noteBody" placeholder="Escribe una nota..." rows="3"></textarea>
+    <div class="note-composer-actions">
+      <div class="color-picker" id="colorPicker">
+        <span class="color-dot active" data-color="default"></span>
+        <span class="color-dot" data-color="yellow"></span>
+        <span class="color-dot" data-color="green"></span>
+        <span class="color-dot" data-color="blue"></span>
+        <span class="color-dot" data-color="pink"></span>
+        <span class="color-dot" data-color="orange"></span>
+        <span class="color-dot" data-color="purple"></span>
+      </div>
+      <button class="btn primary small" id="addNoteBtn">Guardar</button>
+    </div>
+  </div>
+  <div class="notes-grid" id="notesGrid"></div>
+</section>
+<section class="tab-content" id="tab-stats">
+  <div class="section-head">
+    <div><h2 class="section-title">Estadísticas</h2><div class="section-sub">Tu ritmo de la semana</div></div>
+    <div class="head-actions">
+      <button class="btn ghost small" id="exportBtn">Exportar</button>
+      <button class="btn ghost small" id="importBtn">Importar</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none" />
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-card-label">Racha actual</div><div class="stat-card-value" id="bigStreak">0</div><div class="stat-card-sub">días seguidos</div></div>
+    <div class="stat-card"><div class="stat-card-label">Disparos hoy</div><div class="stat-card-value" id="bigToday">0</div><div class="stat-card-sub" id="bigTodayGoal">de 0 meta</div></div>
+    <div class="stat-card"><div class="stat-card-label">Total semana</div><div class="stat-card-value" id="bigWeek">0</div><div class="stat-card-sub">disparos</div></div>
+    <div class="stat-card"><div class="stat-card-label">Mejor día</div><div class="stat-card-value" id="bigBest">0</div><div class="stat-card-sub" id="bigBestDay">—</div></div>
+  </div>
+  <div class="week-chart-wrap">
+    <div class="chart-head"><h3>Esta semana</h3><span class="chart-sub" id="weekRange">—</span></div>
+    <div class="week-chart" id="weekChart"></div>
+  </div>
+  <div class="history-wrap">
+    <div class="chart-head"><h3>Historial de tareas completadas</h3><span class="chart-sub" id="historyCount">0 tareas</span></div>
+    <ul class="history-list" id="historyList"></ul>
+  </div>
+</section>
+</main>
+</div>
+<div class="modal-backdrop" id="morningModal">
+  <div class="modal large">
+    <div class="modal-eyebrow" id="morningEyebrow">Buen día</div>
+    <div class="modal-title" id="morningTitle">Empecemos.</div>
+    <div class="modal-sub" id="morningDate">—</div>
+    <div class="morning-yesterday" id="morningYesterday" style="display:none"></div>
+    <div class="morning-section" id="morningOverdueSection" style="display:none">
+      <h3>Pendientes anteriores</h3>
+      <ul class="task-list compact" id="morningOverdueList"></ul>
+      <button class="btn ghost small" id="archiveOverdueBtn">Archivar todas</button>
+    </div>
+    <div class="morning-section">
+      <h3>¿Qué quieres hacer hoy?</h3>
+      <div class="task-input">
+        <input type="text" id="morningTaskInput" placeholder="Añadir tarea..." maxlength="200" />
+        <button id="morningAddBtn">+</button>
+      </div>
+      <ul class="task-list compact" id="morningNewList"></ul>
+    </div>
+    <div class="morning-section">
+      <h3>Meta de hoy</h3>
+      <div class="goal-input">
+        <button class="goal-btn" data-delta="-1">−</button>
+        <div class="goal-display"><span id="goalValue">8</span> <span class="goal-unit">disparos</span></div>
+        <button class="goal-btn" data-delta="1">+</button>
+      </div>
+      <div class="goal-hint">≈ <span id="goalHours">4h 0m</span> de foco profundo</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" id="morningStartBtn">Empezar el día</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="weekModal">
+  <div class="modal large">
+    <div class="modal-eyebrow">Resumen semanal</div>
+    <div class="modal-title">Cómo te fue la semana</div>
+    <div class="modal-sub" id="weekModalRange">—</div>
+    <div class="week-summary" id="weekSummaryStats"></div>
+    <div class="week-chart" id="weekModalChart"></div>
+    <div class="week-summary-text" id="weekSummaryText"></div>
+    <div class="modal-actions"><button class="btn primary" id="weekModalClose">Continuar</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <div class="modal-title">Configuración</div>
+    <div class="modal-sub">Ajustes de LZR Focus</div>
+    <div class="field-group"><label>Duración del enfoque (min)</label><input type="number" id="cfgFocus" min="5" max="90" value="25" /></div>
+    <div class="field-group"><label>Descanso corto (min)</label><input type="number" id="cfgShort" min="1" max="30" value="5" /></div>
+    <div class="field-group"><label>Descanso largo (min)</label><input type="number" id="cfgLong" min="5" max="60" value="20" /></div>
+    <div class="field-group"><label>Disparos antes del descanso largo</label><input type="number" id="cfgInterval" min="2" max="8" value="4" /></div>
+    <div class="switch-row"><label>Iniciar siempre en :00 o :30</label><div class="switch on" id="cfgAlignSw"></div></div>
+    <div class="switch-row"><label>Pausa de almuerzo</label><div class="switch on" id="cfgLunchSw"></div></div>
+    <div id="lunchFields">
+      <div class="field-group"><label>Hora de almuerzo</label><input type="time" id="cfgLunchTime" value="12:30" /></div>
+      <div class="field-group"><label>Duración del almuerzo (min)</label><input type="number" id="cfgLunchDur" min="30" max="180" value="120" step="15" /></div>
+    </div>
+    <div class="switch-row"><label>Sábados cierran 12:30</label><div class="switch on" id="cfgSatSw"></div></div>
+    <div class="switch-row"><label>Sonido al terminar</label><div class="switch on" id="cfgSoundSw"></div></div>
+    <div class="field-group"><label>Tipo de sonido</label><select id="cfgSoundType"><option value="zen">Campana zen</option><option value="beep">Pitido digital</option><option value="soft">Suave</option></select></div>
+    <div class="switch-row"><label>Notificaciones del sistema</label><div class="switch" id="cfgNotifSw"></div></div>
+    <div class="switch-row"><label>Frase del día</label><div class="switch on" id="cfgQuoteSw"></div></div>
+    <div class="field-group"><label>Tema visual</label><select id="cfgTheme"><option value="light">Claro</option><option value="dark">Oscuro</option><option value="sepia">Sepia / papel</option></select></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="cancelSettings">Cancelar</button>
+      <button class="btn primary" id="saveSettings">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal small">
+    <div class="modal-title" id="confirmTitle">¿Seguro?</div>
+    <div class="modal-sub" id="confirmText">—</div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="confirmCancel">Cancelar</button>
+      <button class="btn primary" id="confirmOk">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="panicModal">
+  <div class="modal">
+    <div class="modal-eyebrow alert">Pausa de emergencia</div>
+    <div class="modal-title">Algo urgente</div>
+    <div class="modal-sub">El disparo está pausado. Anota qué pasó y retomas cuando vuelvas.</div>
+    <div class="field-group"><label>¿Qué pasó?</label><textarea id="panicNote" rows="3" placeholder="Opcional..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="panicCancel">Cancelar</button>
+      <button class="btn primary" id="panicResume">Retomar disparo</button>
+    </div>
+  </div>
+</div>
+
+<div class="ultra-overlay" id="ultraOverlay">
+  <div class="ultra-content">
+    <div class="ultra-tag">ULTRA FOCUS</div>
+    <div class="ultra-task" id="ultraTask">—</div>
+    <div class="ultra-time" id="ultraTime">25:00</div>
+    <div class="ultra-actions"><button class="btn ghost" id="ultraExit">Salir (Esc)</button></div>
+    <div class="ultra-hint">Modo concentración máxima</div>
+  </div>
+</div>
+
+<div class="compact-mode" id="compactMode">
+  <div class="compact-content">
+    <div class="compact-phase" id="compactPhase">Foco</div>
+    <div class="compact-time" id="compactTime">25:00</div>
+    <div class="compact-progress"><div id="compactBar"></div></div>
+    <div class="compact-actions">
+      <button id="compactPlay">▶</button>
+      <button id="compactExit">⤢</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
