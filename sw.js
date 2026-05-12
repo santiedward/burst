@@ -1,4 +1,4 @@
-const CACHE = 'lzr-focus-v1';
+const CACHE = 'burst-v1';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {

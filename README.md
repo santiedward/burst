@@ -1,16 +1,16 @@
-# LZR Focus
+# Burst
 
 Pomodoro de foco profundo con tareas, notas y ritual diario. Diseñado para creativos que pelean con la procrastinación.
 
-**[→ Abrir la app](https://TU_USUARIO.github.io/lzr-focus)**
+**[→ Abrir la app](https://TU_USUARIO.github.io/burst)**
 
 ---
 
 ## Qué es
 
-LZR Focus es una PWA (Progressive Web App) que funciona directamente en el navegador — sin instalación de dependencias, sin backend, sin suscripciones. Todos los datos se guardan localmente en tu dispositivo.
+Burst es una PWA (Progressive Web App) que funciona directamente en el navegador — sin instalación de dependencias, sin backend, sin suscripciones. Todos los datos se guardan localmente en tu dispositivo.
 
-Un **disparo** = un ciclo de foco (la versión Lanzer del pomodoro).
+Un **disparo** = un ciclo de foco. Los disparos son ráfagas cortas de concentración total.
 
 ## Funcionalidades
 
@@ -45,7 +45,7 @@ Un **disparo** = un ciclo de foco (la versión Lanzer del pomodoro).
 1. Abre `index.html` en Chrome o Edge  
    — o sirve la carpeta con `python -m http.server 8000` y abre `http://localhost:8000`
 2. En la barra de direcciones aparece el icono "Instalar" (monitor con flecha)
-3. Clic en **Instalar** → tienes LZR Focus como app de escritorio con su propio icono
+3. Clic en **Instalar** → tienes Burst como app de escritorio con su propio icono
 
 ## Tecnología
 

@@ -1,7 +1,7 @@
 {
-  "name": "LZR Focus",
-  "short_name": "LZR Focus",
-  "description": "Foco profundo, tareas y notas. Por Lanzer.",
+  "name": "Burst",
+  "short_name": "Burst",
+  "description": "Foco profundo, tareas y notas.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

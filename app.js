@@ -1,8 +1,8 @@
-// LZR Focus - app.js
+// Burst - app.js
 // Pomodoro con tareas, notas, estadísticas y rituales diarios
 'use strict';
 
-const STORAGE_KEY = 'lzr-focus-v1';
+const STORAGE_KEY = 'burst-v1';
 const VERSION = '1.0.0';
 
 // =========== QUOTES (mezcla ES/EN, creativos del oficio) ===========
@@ -429,11 +429,11 @@ function finishPhase() {
   playSound();
   if (state.phase === 'focus') {
     completePomo();
-    notify('LZR Focus', '¡Disparo completado! Hora de un descanso.');
+    notify('Burst','¡Disparo completado! Hora de un descanso.');
   } else if (state.phase === 'lunch') {
-    notify('LZR Focus', 'Almuerzo terminado. ¿Listo para volver?');
+    notify('Burst','Almuerzo terminado. ¿Listo para volver?');
   } else {
-    notify('LZR Focus', 'Descanso terminado. Hora de volver a enfocarse.');
+    notify('Burst','Descanso terminado. Hora de volver a enfocarse.');
   }
   proceedNext();
 }
@@ -549,7 +549,7 @@ function renderTimer() {
   const { m, s } = fmtTime(display);
   $('mins').textContent = m;
   $('secs').textContent = s;
-  document.title = state.running ? `${m}:${s} · LZR Focus` : 'LZR Focus';
+  document.title = state.running ? `${m}:${s} · Burst` : 'Burst';
   // Progress
   const pct = state.totalSeconds > 0
     ? Math.max(0, Math.min(100, ((state.totalSeconds - state.remaining) / state.totalSeconds) * 100))
@@ -1282,7 +1282,7 @@ function exportData() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `lzr-focus-${ymd()}.json`;
+  a.download = `burst-${ymd()}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
